@@ -1,0 +1,80 @@
+/* Base reset, halftone paper texture, RTL/LTR typography rules, and accessibility */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--offwhite);
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--offwhite);
+  background-image: radial-gradient(rgba(16, 18, 27, 0.08) 1.1px, transparent 1.4px);
+  background-size: 12px 12px;
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.72;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+[dir="rtl"] body {
+  line-height: 1.84;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+img, svg, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

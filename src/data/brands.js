@@ -1,0 +1,58 @@
+// Centralized Brand Registry
+// Add verified client/personal brands here. Placeholder brands are hidden automatically in production mode.
+export const BRANDS = [
+  {
+    id: 'brand-slot-01',
+    title: { en: 'Brand Showcase Slot 01', ar: 'مساحة براند 01' },
+    brandId: 'brand-slot-01',
+    category: 'product-advertising',
+    coverImage: 'assets/images/gallery-frame-placeholder.svg',
+    mediaPaths: ['assets/images/gallery-frame-placeholder.svg'],
+    description: {
+      en: 'Placeholder brand slot ready for real commercial product branding, photography, and paid campaign assets.',
+      ar: 'مساحة براند جاهزة لإضافة هوية منتج حقيقي وتصويره وحملاته الإعلانية.',
+    },
+    industry: { en: 'Consumer Brand (Pending)', ar: 'براند منتجات (قيد الإضافة)' },
+    accent: '#D6FF35',
+    order: 1,
+    featured: true,
+    visible: true,
+    isPlaceholder: true,
+  },
+  {
+    id: 'brand-slot-02',
+    title: { en: 'Brand Showcase Slot 02', ar: 'مساحة براند 02' },
+    brandId: 'brand-slot-02',
+    category: 'food-advertising',
+    coverImage: 'assets/images/gallery-frame-placeholder.svg',
+    mediaPaths: ['assets/images/gallery-frame-placeholder.svg'],
+    description: {
+      en: 'Placeholder brand slot ready for F&B social media campaigns, food photography, and short-form Reels.',
+      ar: 'مساحة براند جاهزة لحملات المطاعم والأغذية وتصوير الطعام وفيديوهات الريلز.',
+    },
+    industry: { en: 'Food & Beverage (Pending)', ar: 'أغذية ومشروبات (قيد الإضافة)' },
+    accent: '#7047EB',
+    order: 2,
+    featured: true,
+    visible: true,
+    isPlaceholder: true,
+  },
+  {
+    id: 'brand-slot-03',
+    title: { en: 'Brand Showcase Slot 03', ar: 'مساحة براند 03' },
+    brandId: 'brand-slot-03',
+    category: 'branding',
+    coverImage: 'assets/images/gallery-frame-placeholder.svg',
+    mediaPaths: ['assets/images/gallery-frame-placeholder.svg'],
+    description: {
+      en: 'Placeholder brand slot ready for visual identity systems, typography posters, and launch campaigns.',
+      ar: 'مساحة براند جاهزة لأنظمة الهوية البصرية وبوسترات التايبوجرافي وحملات الإطلاق.',
+    },
+    industry: { en: 'Creative Identity (Pending)', ar: 'هوية إبداعية (قيد الإضافة)' },
+    accent: '#D6FF35',
+    order: 3,
+    featured: false,
+    visible: true,
+    isPlaceholder: true,
+  },
+];

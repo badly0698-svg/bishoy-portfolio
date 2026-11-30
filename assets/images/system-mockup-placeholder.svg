@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="16" fill="#10121B"/>
+  <rect x="20" y="20" width="600" height="44" rx="8" fill="#1A1E2E" stroke="#D6FF35" stroke-width="2.5"/>
+  <circle cx="44" cy="42" r="7" fill="#D6FF35"/><circle cx="66" cy="42" r="7" fill="#7047EB"/><circle cx="88" cy="42" r="7" fill="#F4F1E8"/>
+  <rect x="20" y="82" width="180" height="296" rx="10" fill="#161A29" stroke="#7047EB" stroke-width="2.5"/>
+  <rect x="38" y="106" width="144" height="22" rx="5" fill="#D6FF35"/>
+  <rect x="38" y="146" width="120" height="14" rx="4" fill="#F4F1E8" fill-opacity="0.35"/>
+  <rect x="38" y="174" width="134" height="14" rx="4" fill="#F4F1E8" fill-opacity="0.25"/>
+  <rect x="38" y="202" width="110" height="14" rx="4" fill="#F4F1E8" fill-opacity="0.25"/>
+  <rect x="218" y="82" width="402" height="138" rx="10" fill="#161A29" stroke="#D6FF35" stroke-width="2.5"/>
+  <path d="M244 176 L310 132 L374 156 L448 112 L530 140 L594 102" stroke="#D6FF35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="310" cy="132" r="6" fill="#7047EB" stroke="#fff" stroke-width="2"/>
+  <circle cx="448" cy="112" r="6" fill="#D6FF35" stroke="#10121B" stroke-width="2"/>
+  <rect x="218" y="238" width="192" height="140" rx="10" fill="#7047EB" fill-opacity="0.24" stroke="#7047EB" stroke-width="2.5"/>
+  <rect x="428" y="238" width="192" height="140" rx="10" fill="#161A29" stroke="#F4F1E8" stroke-opacity="0.45" stroke-width="2.5"/>
+  <text x="320" y="392" text-anchor="middle" fill="#D6FF35" font-family="Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="2">SYSTEM INTERFACE SLOT · PLACEHOLDER MOCKUP</text>
+</svg>

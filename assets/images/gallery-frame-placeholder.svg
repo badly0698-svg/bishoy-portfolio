@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+  <rect width="560" height="440" rx="16" fill="#141724"/>
+  <rect x="22" y="22" width="516" height="396" rx="12" stroke="#D6FF35" stroke-width="3" stroke-dasharray="10 8"/>
+  <path d="M64 330 L178 210 L264 292 L352 178 L496 330 Z" fill="#7047EB" fill-opacity="0.4" stroke="#D6FF35" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="164" cy="138" r="34" fill="#D6FF35" stroke="#10121B" stroke-width="4"/>
+  <rect x="130" y="358" width="300" height="34" rx="8" fill="#10121B" stroke="#D6FF35" stroke-width="2.5"/>
+  <text x="280" y="380" text-anchor="middle" fill="#D6FF35" font-family="Arial, sans-serif" font-weight="800" font-size="12" letter-spacing="1.5">REAL PHOTO / VIDEO SLOT (NO STOCK USED)</text>
+</svg>

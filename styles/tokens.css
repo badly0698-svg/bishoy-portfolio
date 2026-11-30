@@ -1,0 +1,22 @@
+/* Design tokens — Bishoy Adly Youssef · Operations Manager */
+:root {
+  --lime: #D6FF35;
+  --black: #10121B;
+  --ink: #10121B;
+  --offwhite: #F4F1E8;
+  --off: #F4F1E8;
+  --purple: #7047EB;
+  --paper: #FFFFFF;
+  --ink-muted: #454A60;
+  --lime-tint: #EFFFC2;
+
+  --font-display: "Anton", "Cairo", Impact, sans-serif;
+  --font-comic: "Bangers", "Anton", "Cairo", Impact, sans-serif;
+  --font-body: "Cairo", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+
+  --border: 3px solid var(--black);
+  --shadow-black: 7px 7px 0 var(--black);
+  --shadow-lime: 7px 7px 0 var(--lime);
+  --shadow-purple: 7px 7px 0 var(--purple);
+  color-scheme: only light;
+}

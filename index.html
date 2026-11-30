@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bishoy Adly Youssef · Full-Stack Marketer & Creative Specialist | From Idea to Impact</title>
+  <meta name="description" content="Bishoy Adly Youssef — Full-Stack Marketer & Creative Specialist. One Mind. Many Creative Powers: strategy, graphic design, photography, videography, video editing, paid ads, and AI creative production.">
+  <meta name="author" content="Bishoy Adly Youssef">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#10121B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bishoy Adly Youssef · Full-Stack Marketer & Creative Specialist | From Idea to Impact">
+  <meta property="og:description" content="From Idea to Impact. Interactive portfolio showcasing marketing strategy, graphic design, photography, video production, paid ads, and AI creative labs.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bishoy Adly Youssef · Full-Stack Marketer & Creative Specialist">
+  <meta name="twitter:description" content="One Mind. Many Creative Powers. Think. Create. Shoot. Edit. Grow.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Cairo:wght@500;700;800;900&family=Readex+Pro:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+
+  <!-- Three.js Creative Universe WebGL Canvas -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation & AR/EN Switch -->
+  <nav class="topnav" id="topnav" aria-label="Portfolio Episodes">
+    <a class="nav-brand" href="#hero">BA · CREATE</a>
+    <div class="nav-links">
+      <a href="#ep1" data-i18n="nav.ep1">01 · Strategy</a>
+      <a href="#ep2" data-i18n="nav.ep2">02 · Design Lab</a>
+      <a href="#ep3" data-i18n="nav.ep3">03 · Lens</a>
+      <a href="#ep4" data-i18n="nav.ep4">04 · Motion</a>
+      <a href="#ep5" data-i18n="nav.ep5">05 · Growth</a>
+      <a href="#systems" data-i18n="nav.systems">06 · AI Creative</a>
+      <a href="#gallery" data-i18n="nav.gallery">07 · Proof</a>
+      <a href="#ep6" data-i18n="nav.ep6">08 · Create</a>
+    </div>
+    <div class="nav-actions">
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language to Arabic">العربية</button>
+    </div>
+  </nav>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+
+  <!-- Floating Audio Dock (No autoplay before user interaction) -->
+  <div class="audio-dock">
+    <button id="snd" type="button" aria-label="Ambient Audio" aria-pressed="false">
+      <span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+    </button>
+    <button id="sfx-toggle" class="sfx-btn" type="button" aria-pressed="true">SFX ON</button>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero" id="hero">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="hero-meta" aria-hidden="true">
+      <span data-i18n="hero.metaLeft">CREATIVE PORTFOLIO</span>
+      <span data-i18n="hero.metaCenter">STRATEGY · DESIGN · IMPACT</span>
+      <span data-i18n="hero.metaRight">INTERACTIVE SHOWCASE</span>
+    </div>
+
+    <p class="concept-stamp" data-i18n="hero.concept">ONE MIND. MANY CREATIVE POWERS.</p>
+    <h1>
+      <span data-i18n="hero.fullNameFirst">BISHOY</span>
+      <span data-i18n="hero.fullNameMiddle">ADLY</span>
+      <span data-i18n="hero.fullNameLast">YOUSSEF</span>
+    </h1>
+    <p class="job-banner" data-i18n="hero.jobTitle">FULL-STACK MARKETER</p>
+
+    <div class="stagebox">
+      <div class="stage" id="stage">
+        <div class="burst" aria-hidden="true"></div>
+        <svg class="orb" viewBox="0 0 560 560" aria-hidden="true">
+          <g transform="rotate(-14 280 280)">
+            <g class="rock1"><ellipse cx="280" cy="280" rx="255" ry="96" /></g>
+          </g>
+          <g transform="rotate(22 280 280)">
+            <g class="rock2"><ellipse cx="280" cy="280" rx="236" ry="74" /></g>
+          </g>
+          <g transform="rotate(8 280 280)">
+            <g class="rock3"><ellipse class="thin" cx="280" cy="280" rx="185" ry="240" /></g>
+          </g>
+        </svg>
+        <div class="portrait-frame">
+          <img id="hero-portrait-img" src="assets/personal/Young%20Man%20Adjusting%20Gray%20Suit.png" alt="Bishoy Adly Youssef">
+        </div>
+        <span class="portrait-slot-note" id="portrait-slot-note" data-i18n="hero.portraitBadge" hidden>PORTRAIT SLOT · TRANSPARENT PNG READY</span>
+        <span class="sfx-pop" aria-hidden="true" data-i18n="hero.sfxTag">IMPACT!</span>
+        <span class="stick a" data-i18n="hero.stickers.a">CREATIVE MODE</span>
+        <span class="stick b" data-i18n="hero.stickers.b">THINK DIFFERENT</span>
+        <span class="stick c" data-i18n="hero.stickers.c">CAMERA READY</span>
+        <span class="stick d" data-i18n="hero.stickers.d">DESIGN &amp; MOTION</span>
+      </div>
+    </div>
+
+    <p class="hero-slogan" data-i18n="hero.slogan">FROM IDEA TO IMPACT.</p>
+    <p class="swap-line">
+      <span data-i18n="hero.rolePrefix">CREATIVE MATRIX:</span>
+      <b id="swap">Digital Marketer</b>
+    </p>
+
+    <div class="hero-actions">
+      <a class="cta-primary" href="#ep1">▶ <span data-i18n="hero.cta">EXPLORE MY WORLD</span></a>
+      <span class="scroll-cue">
+        <span data-i18n="hero.scrollCue">SCROLL TO ENTER THE CREATIVE UNIVERSE</span>
+        <i aria-hidden="true">↓</i>
+      </span>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div id="hero-ticker"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portal 01: STRATEGY -> EPISODE 01: THE STRATEGIC MIND -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.ep1.tag">EPISODE 01</span>
+        <b data-i18n="fly.ep1.title">STRATEGY</b>
+        <i data-i18n="fly.ep1.sub">The Strategic Mind</i>
+      </div>
+    </div>
+    <section class="ch light" id="ep1" data-discipline="strategy">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="ep1.num">01</span>
+          <h2>
+            <span data-i18n="ep1.title">The Strategic Mind</span>
+            <span class="en-head" data-i18n="ep1.enTitle">THE STRATEGIC MIND</span>
+          </h2>
+        </div>
+
+        <div class="mindset-stage">
+          <div>
+            <div class="speech-bubble">
+              <span class="bubble-tag" data-i18n="ep1.bubbleTag">CREATIVE PHILOSOPHY</span>
+              <p class="sys-summary" data-i18n="ep1.summary"></p>
+            </div>
+            <div class="philosophy-box">
+              <blockquote data-i18n="ep1.philosophy"></blockquote>
+            </div>
+          </div>
+          <div class="mindset-visual">
+            <span class="geo-float g1" aria-hidden="true"></span>
+            <span class="geo-float g2" aria-hidden="true"></span>
+            <img src="assets/images/episode1-frame.svg" alt="Creative Marketing System Diagram — Think, Create, Shoot, Edit, Grow">
+            <p class="ep1-cap" data-i18n="ep1.diagramCaption">SCROLL-LINKED CREATIVE SYSTEM · THINK → CREATE → SHOOT → EDIT → GROW</p>
+          </div>
+        </div>
+
+        <div class="kinetic-rack" id="kinetic-rack"></div>
+      </div>
+    </section>
+
+    <!-- Portal 02: DESIGN -> EPISODE 02: THE DESIGN LAB -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.ep2.tag">EPISODE 02</span>
+        <b data-i18n="fly.ep2.title">DESIGN</b>
+        <i data-i18n="fly.ep2.sub">The Design Lab</i>
+      </div>
+    </div>
+    <section class="ch dark" id="ep2" data-discipline="design">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="ep2.num">02</span>
+          <h2>
+            <span data-i18n="ep2.title">The Design Lab</span>
+            <span class="en-head" data-i18n="ep2.enTitle">THE DESIGN LAB</span>
+          </h2>
+        </div>
+        <p class="hint" data-i18n="ep2.hint"></p>
+        <div id="wf-network"></div>
+      </div>
+    </section>
+
+    <!-- Portal 03: LENS -> EPISODE 03: THROUGH MY LENS -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.ep3.tag">EPISODE 03</span>
+        <b data-i18n="fly.ep3.title">LENS</b>
+        <i data-i18n="fly.ep3.sub">Through My Lens</i>
+      </div>
+    </div>
+    <section class="ch purple" id="ep3" data-discipline="photography">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="ep3.num">03</span>
+          <h2>
+            <span data-i18n="ep3.title">Through My Lens</span>
+            <span class="en-head" data-i18n="ep3.enTitle">THROUGH MY LENS</span>
+          </h2>
+        </div>
+        <p class="hint" data-i18n="ep3.hint"></p>
+        <div id="mission-control"></div>
+      </div>
+    </section>
+
+    <!-- Portal 04: EDITING -> EPISODE 04: THE EDITING ROOM -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.ep4.tag">EPISODE 04</span>
+        <b data-i18n="fly.ep4.title">EDITING</b>
+        <i data-i18n="fly.ep4.sub">The Editing Room</i>
+      </div>
+    </div>
+    <section class="ch light" id="ep4" data-discipline="video">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="ep4.num">04</span>
+          <h2>
+            <span data-i18n="ep4.title">The Editing Room</span>
+            <span class="en-head" data-i18n="ep4.enTitle">THE EDITING ROOM</span>
+          </h2>
+        </div>
+        <p class="hint" data-i18n="ep4.hint"></p>
+        <div id="team-cards"></div>
+      </div>
+    </section>
+
+    <!-- Portal 05: NUMBERS -> EPISODE 05: BEHIND THE NUMBERS -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.ep5.tag">EPISODE 05</span>
+        <b data-i18n="fly.ep5.title">NUMBERS</b>
+        <i data-i18n="fly.ep5.sub">Behind The Numbers</i>
+      </div>
+    </div>
+    <section class="ch dark" id="ep5" data-discipline="advertising">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="ep5.num">05</span>
+          <h2>
+            <span data-i18n="ep5.title">Behind The Numbers</span>
+            <span class="en-head" data-i18n="ep5.enTitle">BEHIND THE NUMBERS</span>
+          </h2>
+        </div>
+        <p class="hint" data-i18n="ep5.hint"></p>
+        <div id="kpi-dashboard"></div>
+      </div>
+    </section>
+
+    <!-- Portal 06: AI -> EPISODE 06: THE AI PLAYGROUND -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.systems.tag">EPISODE 06</span>
+        <b data-i18n="fly.systems.title">AI LAB</b>
+        <i data-i18n="fly.systems.sub">The AI Playground</i>
+      </div>
+    </div>
+    <section class="ch purple" id="systems" data-discipline="ai">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="systems.num">06</span>
+          <h2>
+            <span data-i18n="systems.title">The AI Playground</span>
+            <span class="en-head" data-i18n="systems.enTitle">THE AI PLAYGROUND</span>
+          </h2>
+        </div>
+        <p class="hint" data-i18n="systems.hint"></p>
+        <div id="systems-showcase"></div>
+      </div>
+    </section>
+
+    <!-- Portal 07: PROOF -> EPISODE 07: THE PROOF OF WORK -->
+    <div class="fly" aria-hidden="true">
+      <div class="flyt">
+        <span data-i18n="fly.gallery.tag">EPISODE 07</span>
+        <b data-i18n="fly.gallery.title">PROOF</b>
+        <i data-i18n="fly.gallery.sub">The Proof Of Work</i>
+      </div>
+    </div>
+    <section class="ch light" id="gallery" data-discipline="campaigns">
+      <div class="wrap">
+        <div class="chead">
+          <span class="num" data-i18n="gallery.num">07</span>
+          <h2>
+            <span data-i18n="gallery.title">The Proof Of Work</span>
+            <span class="en-head" data-i18n="gallery.enTitle">THE PROOF OF WORK</span>
+          </h2>
+        </div>
+        <p class="hint" data-i18n="gallery.hint"></p>
+        <div id="ops-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Episode 08: Finale -->
+  <div class="fly" aria-hidden="true">
+    <div class="flyt">
+      <span data-i18n="fly.ep6.tag">FINALE · 08</span>
+      <b data-i18n="fly.ep6.title">CREATE</b>
+      <i data-i18n="fly.ep6.sub">Let's Create Something</i>
+    </div>
+  </div>
+  <footer class="end ch dark" id="ep6">
+    <div class="wrap">
+      <span class="num" data-i18n="ep6.num">08</span>
+      <h2 data-i18n="ep6.title">LET'S CREATE SOMETHING.</h2>
+      <p class="end-sub" data-i18n="ep6.subtitle"></p>
+      <p class="contact-notice" data-i18n="ep6.placeholderNotice"></p>
+      <div class="contact-grid" id="contact-hub"></div>
+    </div>
+  </footer>
+
+  <!-- Interactive Creative Guide Narrator -->
+  <aside class="nar" id="nar" aria-label="Creative Guide">
+    <div class="narb" id="narb">
+      <span class="narb-tag" id="nar-label">CREATIVE GUIDE</span>
+      <p id="nart" aria-live="polite"></p>
+      <button type="button" id="narx" aria-label="Minimize narrator message">✕</button>
+    </div>
+    <button type="button" class="narf" id="narf" aria-label="Toggle Creative Guide">
+      <img src="assets/images/narrator-avatar.svg" alt="">
+    </button>
+  </aside>
+
+  <!-- Placeholder Config Info Modal -->
+  <div class="ops-modal" id="ops-modal" role="dialog" aria-modal="true" aria-labelledby="ops-modal-title">
+    <div class="ops-modal-card">
+      <h3 id="ops-modal-title">CONFIGURABLE PLACEHOLDER</h3>
+      <p id="ops-modal-body"></p>
+      <button type="button" class="ops-modal-close" id="ops-modal-close">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- Case Study Modal -->
+  <div class="case-modal" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="case-modal-card">
+      <div class="case-modal-head">
+        <h3 id="case-modal-title">CASE STUDY</h3>
+        <button type="button" class="ops-modal-close" id="case-modal-close">CLOSE</button>
+      </div>
+      <div id="case-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Editorial Gallery Lightbox with Zoom, Pan & Swipe -->
+  <div class="lb" id="media-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-top">
+      <b id="lb-title">GALLERY</b>
+      <span id="lb-count">1 / 1</span>
+      <div class="lb-zoom-bar">
+        <button type="button" class="lb-zbtn" id="lb-zoom-out" aria-label="Zoom out">−</button>
+        <span id="lb-zoom-val">100%</span>
+        <button type="button" class="lb-zbtn" id="lb-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="lb-zbtn" id="lb-zoom-reset" aria-label="Reset zoom">1:1</button>
+      </div>
+      <button type="button" class="lb-close" id="lb-close" aria-label="Close gallery viewer">✕</button>
+    </div>
+    <div class="lb-stage" id="lb-stage"></div>
+    <p class="lb-cap" id="lb-cap"></p>
+    <button type="button" class="lb-nav p" id="lb-prev" aria-label="Previous item">‹</button>
+    <button type="button" class="lb-nav n" id="lb-next" aria-label="Next item">›</button>
+  </div>
+
+  <script src="src/vendor/three.min.js" defer></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

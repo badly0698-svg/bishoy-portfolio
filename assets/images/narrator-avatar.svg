@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#10121B" stroke="#D6FF35" stroke-width="5"/>
+  <circle cx="60" cy="60" r="44" stroke="#7047EB" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- Tactical headset + comic ops core -->
+  <path d="M30 62a30 30 0 0 1 60 0" stroke="#D6FF35" stroke-width="5" stroke-linecap="round"/>
+  <rect x="22" y="54" width="12" height="22" rx="5" fill="#D6FF35"/>
+  <rect x="86" y="54" width="12" height="22" rx="5" fill="#D6FF35"/>
+  <path d="M90 74c0 12-10 18-24 18" stroke="#F4F1E8" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="64" cy="92" r="4.5" fill="#7047EB" stroke="#F4F1E8" stroke-width="2"/>
+  <!-- Central geometric OPS emblem -->
+  <polygon points="60,38 78,56 60,74 42,56" fill="#7047EB" stroke="#F4F1E8" stroke-width="3"/>
+  <circle cx="60" cy="56" r="6" fill="#D6FF35"/>
+</svg>
