@@ -333,15 +333,17 @@ export function initThreeWorld() {
       const mid = r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;
       g.u = Math.max(0, Math.min(1, mid / H)) * K;
       const ur = Math.min(0.995, g.u + 0.02);
+      g.ring.scale.setScalar(mob ? 0.64 : 1);
       curve.getPointAt(ur, g.ring.position);
       curve.getTangentAt(ur, tan);
       g.ring.lookAt(tmp.copy(g.ring.position).add(tan));
       g.items.forEach((it) => {
         const u = Math.min(0.995, g.u + 0.008 + it.j * 0.014);
+        const dx = mob ? 1.55 + it.j * 0.42 : it.dx;
         curve.getPointAt(u, tmp);
         curve.getTangentAt(u, tan);
         sideV.crossVectors(tan, UP).normalize();
-        it.base = tmp.clone().addScaledVector(sideV, it.side * it.dx).add(new THREE.Vector3(0, 0.8 + it.dy, 0));
+        it.base = tmp.clone().addScaledVector(sideV, it.side * dx).add(new THREE.Vector3(0, 0.8 + it.dy, 0));
         it.o.position.copy(it.base);
         it.o.lookAt(tmp.copy(it.base).sub(tan));
         it.o.rotateY(-it.side * 0.36);

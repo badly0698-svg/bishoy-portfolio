@@ -12,7 +12,7 @@ export function updateFlyTitles(gaps) {
     const g = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
     const o = g < 0.28 ? g / 0.28 : g > 0.74 ? (1 - g) / 0.26 : 1;
     t.style.opacity = o.toFixed(3);
-    t.style.transform = `translate(0,-50%) scale(${(0.5 + g * g * (window.innerWidth < 760 ? 0.55 : 2.1)).toFixed(3)}) rotate(${((0.5 - g) * 8).toFixed(2)}deg)`;
+    t.style.transform = `translate(0,-50%) scale(${(0.5 + g * g * (window.innerWidth < 760 ? 1.45 : 2.1)).toFixed(3)}) rotate(${((0.5 - g) * 8).toFixed(2)}deg)`;
   });
 }
 

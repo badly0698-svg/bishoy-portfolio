@@ -832,8 +832,8 @@ html:not(.gl) .flyt {
 }
   .stick.d { bottom: 12%; inset-inline-end: -4%; }
   .sfx-pop { inset-inline-end: 0; top: 4%; }
-  .gl .fly { height: 50vh; }
-  .flyt b { font-size: clamp(2.2rem, 12vw, 3.6rem); }
-  .flyt i { font-size: 1rem; }
+  .gl .fly { height: 74vh; }
+  .flyt b { font-size: clamp(2.8rem, 14vw, 4.6rem); }
+  .flyt i { font-size: 1.05rem; }
   .nav-brand { font-size: 1.1rem; padding: 1px 8px; }
 }
