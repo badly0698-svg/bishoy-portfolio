@@ -817,12 +817,19 @@ html:not(.gl) .flyt {
 
 @media (max-width: 760px) {
   .hero { padding-top: 74px; }
+  .hero h1 { font-size: clamp(1.95rem, 9.2vw, 2.8rem); padding-inline: 10px; }
+  [dir="rtl"] .hero h1 { font-size: clamp(1.75rem, 8.2vw, 2.35rem); }
+  .concept-stamp { font-size: 0.9rem; letter-spacing: 0.06em; padding: 4px 12px; max-width: 92vw; }
+  .job-banner { font-size: 1.05rem; padding: 4px 14px; max-width: 92vw; }
   .hero-meta { font-size: 0.65rem; padding-inline: 14px; }
-  .stage { width: min(340px, 84vw); }
-  .stick { font-size: 0.68rem; padding: 3px 9px; }
-  .stick.a { top: 12%; inset-inline-start: -4%; }
-  .stick.b { top: 44%; inset-inline-end: -4%; }
-  .stick.c { bottom: 22%; inset-inline-start: -4%; }
+  .stage { width: min(320px, 82vw); }
+  .stick { font-size: 0.66rem; padding: 3px 9px; }
+  .stick.a { top: 10%; inset-inline-start: 0%; }
+  .stick.b { top: 42%; inset-inline-end: 0%; }
+  .stick.c { bottom: 24%; inset-inline-start: 0%; }
+  .stick.d { bottom: 14%; inset-inline-end: 0%; }
+  .narb { max-width: 210px; font-size: 0.78rem; padding: 8px 10px; }
+}
   .stick.d { bottom: 12%; inset-inline-end: -4%; }
   .sfx-pop { inset-inline-end: 0; top: 4%; }
   .gl .fly { height: 50vh; }

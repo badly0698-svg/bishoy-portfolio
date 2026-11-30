@@ -101,7 +101,7 @@ export function initThreeWorld() {
 
   const S = new THREE.Scene();
   S.fog = new THREE.FogExp2(0xf4f1e8, 0.03);
-  const cam = new THREE.PerspectiveCamera(mob ? 76 : 60, 1, 0.1, 240);
+  const cam = new THREE.PerspectiveCamera(mob ? 62 : 60, 1, 0.1, 240);
 
   // CatmullRomCurve3 camera spline
   const N = 20;
@@ -303,6 +303,7 @@ export function initThreeWorld() {
       const def = cardDefs[(gi * 2 + j) % cardDefs.length];
       const tex = trackT(createCardTexture(def[0], def[1], def[2]));
       const grp = new THREE.Group();
+      if (mob) grp.scale.set(1.22, 1.22, 1);
       const cardMesh = new THREE.Mesh(cardPlaneG, trackM(new THREE.MeshBasicMaterial({ map: tex })));
       const shadowMesh = new THREE.Mesh(
         cardPlaneG,
@@ -357,7 +358,7 @@ export function initThreeWorld() {
     R.setSize(w, h, false);
     particleUniforms.uSize.value = mob ? 22.0 : 28.0;
     cam.aspect = w / h;
-    cam.fov = mob ? 76 : 60;
+    cam.fov = mob ? 62 : 60;
     cam.updateProjectionMatrix();
     place();
   }

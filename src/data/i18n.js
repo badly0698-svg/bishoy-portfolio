@@ -183,11 +183,11 @@ export const I18N = {
       metaLeft: 'ملف إبداعي تفاعلي',
       metaCenter: 'استراتيجية · تصميم · تأثير',
       metaRight: 'بورتفوليو تفاعلي',
-      concept: 'عقل واحد.. قدرات إبداعية متعددة · ONE MIND. MANY CREATIVE POWERS.',
+      concept: 'عقل واحد.. قدرات إبداعية متعددة',
       fullNameFirst: 'بيشوي',
       fullNameMiddle: 'عدلي',
       fullNameLast: 'يوسف',
-      jobTitle: 'متخصص تسويق وإنتاج إبداعي · FULL-STACK MARKETER',
+      jobTitle: 'متخصص تسويق وإنتاج إبداعي',
       slogan: 'من أول الفكرة لحد التأثير.',
       rolePrefix: 'القدرات الإبداعية:',
       roles: [
