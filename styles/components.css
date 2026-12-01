@@ -3397,36 +3397,38 @@
   direction: ltr;
 }
 .brand-marquee-row {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
   padding-block: 8px;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
+.brand-marquee-row::-webkit-scrollbar { display: none; }
+.brand-marquee-row:active { cursor: grabbing; }
 .brand-track {
   display: flex;
   align-items: center;
   gap: 16px;
   width: max-content;
-  will-change: transform;
 }
-.brand-marquee-row.dir-left .brand-track {
-  animation: brandScrollLeft 36s linear infinite;
+.brands-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-.brand-marquee-row.dir-right .brand-track {
-  animation: brandScrollRight 38s linear infinite;
+.brands-all-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  padding-top: 6px;
 }
-.brand-marquee-row:hover .brand-track,
-.brand-marquee-row:focus-within .brand-track {
-  animation-play-state: paused;
-}
-
-@keyframes brandScrollLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@keyframes brandScrollRight {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+.brands-all-grid .brand-logo-card {
+  width: 100%;
 }
 
 .brand-logo-card {

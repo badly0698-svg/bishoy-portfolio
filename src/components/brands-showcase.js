@@ -1,4 +1,4 @@
-// BRANDS I'VE WORKED WITH — Two opposite-direction animated logo rows + Interactive Brand Profiles
+// BRANDS I'VE WORKED WITH — Smooth opposite-direction interactive marquee + drag/swipe + View All + Brand Profiles
 import { WORKED_WITH_BRANDS } from '../data/brands.js';
 import { DESIGNS } from '../data/designs.js';
 import { PHOTOGRAPHY_ITEMS } from '../data/photography.js';
@@ -8,6 +8,8 @@ import { AI_PROJECTS } from '../data/ai-projects.js';
 import { CASE_STUDIES } from '../data/case-studies.js';
 
 let currentLang = 'en';
+let showAllGrid = false;
+let marqueeRaf = null;
 
 function getBrandLinkedAssets(brandId) {
   const realOnly = (arr) => arr.filter((x) => !x.isPlaceholder && x.visible !== false && x.brandId === brandId);
@@ -112,10 +114,10 @@ function openBrandProfile(brand) {
   window.__sfx && window.__sfx('transition');
 }
 
-function renderMarqueeRow(brands, directionClass, lang) {
+function renderMarqueeRow(brands, dir, lang) {
   const doubled = [...brands, ...brands];
   return `
-    <div class="brand-marquee-row ${directionClass}">
+    <div class="brand-marquee-row" data-marquee-dir="${dir}">
       <div class="brand-track">
         ${doubled
           .map(
@@ -123,7 +125,7 @@ function renderMarqueeRow(brands, directionClass, lang) {
           <button type="button" class="brand-logo-card" data-worked-brand="${b.id}" aria-label="${b.title[lang] || b.title.en}" tabindex="${
               i >= brands.length ? '-1' : '0'
             }">
-            <img src="${encodeURI(b.logoSrc)}" alt="${b.title[lang] || b.title.en}" decoding="async">
+            <img src="${encodeURI(b.logoSrc)}" alt="${b.title[lang] || b.title.en}" decoding="async" draggable="false">
           </button>
         `
           )
@@ -133,10 +135,74 @@ function renderMarqueeRow(brands, directionClass, lang) {
   `;
 }
 
+function startInteractiveMarquee(host) {
+  if (marqueeRaf) cancelAnimationFrame(marqueeRaf);
+  const rows = [...host.querySelectorAll('.brand-marquee-row')];
+  if (!rows.length) return;
+
+  const state = rows.map((el) => {
+    const dir = el.getAttribute('data-marquee-dir') === 'right' ? -1 : 1;
+    if (dir === -1) el.scrollLeft = el.scrollWidth / 2;
+    const item = { el, dir, paused: false, dragging: false, startX: 0, startScroll: 0, moved: false };
+
+    el.addEventListener('pointerenter', () => { item.paused = true; });
+    el.addEventListener('pointerleave', () => { item.paused = false; item.dragging = false; });
+    el.addEventListener('focusin', () => { item.paused = true; });
+    el.addEventListener('focusout', () => { item.paused = false; });
+
+    el.addEventListener('pointerdown', (e) => {
+      item.dragging = true;
+      item.paused = true;
+      item.moved = false;
+      item.startX = e.clientX;
+      item.startScroll = el.scrollLeft;
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!item.dragging) return;
+      const dx = e.clientX - item.startX;
+      if (Math.abs(dx) > 5) item.moved = true;
+      el.scrollLeft = item.startScroll - dx;
+    });
+    el.addEventListener('pointerup', () => {
+      item.dragging = false;
+      setTimeout(() => { item.paused = false; }, 1200);
+    });
+    el.addEventListener('click', (e) => {
+      if (item.moved) {
+        e.stopPropagation();
+        e.preventDefault();
+        item.moved = false;
+      }
+    }, true);
+
+    return item;
+  });
+
+  function step() {
+    state.forEach((s) => {
+      if (s.paused || s.dragging) return;
+      const half = s.el.scrollWidth / 2;
+      if (half <= 0) return;
+      s.el.scrollLeft += s.dir * 0.9;
+      if (s.dir > 0 && s.el.scrollLeft >= half) {
+        s.el.scrollLeft -= half;
+      } else if (s.dir < 0 && s.el.scrollLeft <= 0) {
+        s.el.scrollLeft += half;
+      }
+    });
+    marqueeRaf = requestAnimationFrame(step);
+  }
+  marqueeRaf = requestAnimationFrame(step);
+}
+
 export function renderBrandsShowcase(lang) {
   currentLang = lang;
   const host = document.getElementById('brands-showcase');
   if (!host) return;
+  if (marqueeRaf) {
+    cancelAnimationFrame(marqueeRaf);
+    marqueeRaf = null;
+  }
 
   const visibleBrands = WORKED_WITH_BRANDS.filter((b) => b.visible !== false).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   if (!visibleBrands.length) {
@@ -152,23 +218,56 @@ export function renderBrandsShowcase(lang) {
   host.innerHTML = `
     <div class="brands-worked-wrap reveal">
       <div class="brands-worked-head">
-        <div>
+        <div class="brands-top-bar">
           <span class="brands-counter-pill">${visibleBrands.length} ${isAr ? 'براند' : 'BRANDS'}</span>
-          <h3 class="brands-worked-title">${isAr ? 'براندات كنت جزء من رحلتها' : "BRANDS I'VE WORKED WITH"}</h3>
-          <p class="brands-worked-desc">${
-            isAr
-              ? 'مجموعة من البراندات اللي شاركت في تنفيذ أعمالها التسويقية والإبداعية ضمن فرق عمل متخصصة.'
-              : "A selection of brands I've contributed to through my professional experience within creative and marketing teams."
-          }</p>
+          <button type="button" class="sys-cat ${showAllGrid ? 'active' : ''}" id="brands-toggle-all">${
+            showAllGrid
+              ? isAr ? 'عرض الشريط المتحرك ↔' : 'Marquee View ↔'
+              : isAr ? `عرض كل البراندات (${visibleBrands.length})` : `View All (${visibleBrands.length})`
+          }</button>
         </div>
+        <h3 class="brands-worked-title">${isAr ? 'براندات كنت جزء من رحلتها' : "BRANDS I'VE WORKED WITH"}</h3>
+        <p class="brands-worked-desc">${
+          isAr
+            ? 'مجموعة من البراندات اللي شاركت في تنفيذ أعمالها التسويقية والإبداعية ضمن فرق عمل متخصصة. اسحب للتحريك أو اضغط على أي براند.'
+            : "A selection of brands I've contributed to through my professional experience within creative and marketing teams. Drag to explore or click any brand."
+        }</p>
       </div>
 
-      <div class="brand-marquee-shell" dir="ltr">
-        ${renderMarqueeRow(row1, 'dir-left', lang)}
-        ${renderMarqueeRow(row2.length ? row2 : row1, 'dir-right', lang)}
-      </div>
+      ${
+        showAllGrid
+          ? `
+        <div class="brands-all-grid">
+          ${visibleBrands
+            .map(
+              (b) => `
+            <button type="button" class="brand-logo-card" data-worked-brand="${b.id}" aria-label="${b.title[lang] || b.title.en}">
+              <img src="${encodeURI(b.logoSrc)}" alt="${b.title[lang] || b.title.en}" decoding="async">
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      `
+          : `
+        <div class="brand-marquee-shell" dir="ltr">
+          ${renderMarqueeRow(row1, 'left', lang)}
+          ${renderMarqueeRow(row2.length ? row2 : row1, 'right', lang)}
+        </div>
+      `
+      }
     </div>
   `;
+
+  document.getElementById('brands-toggle-all')?.addEventListener('click', () => {
+    showAllGrid = !showAllGrid;
+    renderBrandsShowcase(currentLang);
+    window.__sfx && window.__sfx('click');
+  });
+
+  if (!showAllGrid) {
+    startInteractiveMarquee(host);
+  }
 
   host.querySelectorAll('[data-worked-brand]').forEach((btn) => {
     btn.addEventListener('click', () => {
