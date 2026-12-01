@@ -3411,7 +3411,7 @@
 .brand-track {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
   width: max-content;
 }
 .brands-top-bar {
@@ -3419,28 +3419,30 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 .brands-all-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 14px;
-  padding-top: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 20px;
+  padding-top: 10px;
 }
 .brands-all-grid .brand-logo-card {
   width: 100%;
 }
 
 .brand-logo-card {
-  width: 148px;
-  height: 92px;
+  width: 164px;
+  height: 108px;
   flex: 0 0 auto;
   background: var(--offwhite);
   border: 2.5px solid var(--black);
   border-radius: 14px;
-  padding: 10px 14px;
-  display: grid;
-  place-items: center;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   cursor: pointer;
   box-shadow: 4px 4px 0 var(--black);
   transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
