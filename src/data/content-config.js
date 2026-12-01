@@ -2,7 +2,7 @@
 import { AUDIO_CONFIG, THEME } from './config.js';
 import { PERSONAL_INFO } from './personal-info.js';
 import { CONTACT_ITEMS } from './contact.js';
-import { BRANDS } from './brands.js';
+import { BRANDS, WORKED_WITH_BRANDS } from './brands.js';
 import { DESIGN_CATEGORIES, DESIGNS } from './designs.js';
 import { PHOTO_CATEGORIES, PHOTOGRAPHY_ITEMS } from './photography.js';
 import { VIDEO_CATEGORIES, VIDEOS } from './videos.js';
@@ -49,6 +49,7 @@ export const PERSONAL_CONTENT = {
   personal: PERSONAL_INFO,
   audio: AUDIO_CONFIG,
   brands: BRANDS,
+  workedWithBrands: WORKED_WITH_BRANDS,
   designCategories: DESIGN_CATEGORIES,
   designs: DESIGNS,
   photoCategories: PHOTO_CATEGORIES,

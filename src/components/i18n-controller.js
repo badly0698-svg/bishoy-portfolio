@@ -8,6 +8,7 @@ import { renderTeamCards } from './team-cards.js';
 import { renderMissionControl } from './mission-control.js';
 import { renderProjectsShowcase } from './projects-showcase.js';
 import { renderKpiDashboard } from './kpi-dashboard.js';
+import { renderBrandsShowcase } from './brands-showcase.js';
 import { renderGallerySection } from './gallery-section.js';
 import { renderContactHub } from './contact-hub.js';
 import { updateNarratorLang } from './narrator.js';
@@ -72,6 +73,7 @@ export function applyLanguage(lang) {
   renderMissionControl(safeLang);
   renderProjectsShowcase(safeLang);
   renderKpiDashboard(safeLang);
+  renderBrandsShowcase(safeLang);
   renderGallerySection(safeLang);
   renderContactHub(safeLang);
   updateNarratorLang(safeLang);
