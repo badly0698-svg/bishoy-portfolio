@@ -19,7 +19,8 @@ export const PERSONAL_INFO = {
   },
   portraitSrc: 'assets/personal/Young Man Adjusting Gray Suit.png',
   portraitIsPlaceholder: false,
-  narratorAvatarSrc: 'assets/images/narrator-avatar.svg',
+  contactPortraitSrc: 'assets/personal/contact/Young Man Adjusting Gray Suit.png',
+  narratorAvatarSrc: 'assets/personal/narrator-portrait-crop.png',
   cvPath: '', // e.g. 'assets/personal/Bishoy-Adly-Youssef-CV.pdf'
   order: 1,
   featured: true,
