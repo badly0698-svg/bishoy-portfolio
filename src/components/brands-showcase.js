@@ -142,13 +142,14 @@ function startInteractiveMarquee(host) {
 
   const state = rows.map((el) => {
     const dir = el.getAttribute('data-marquee-dir') === 'right' ? -1 : 1;
-    if (dir === -1) el.scrollLeft = el.scrollWidth / 2;
-    const item = { el, dir, paused: false, dragging: false, startX: 0, startScroll: 0, moved: false };
+    const initPos = dir === -1 ? el.scrollWidth / 2 : 0;
+    el.scrollLeft = initPos;
+    const item = { el, dir, pos: initPos, paused: false, dragging: false, startX: 0, startScroll: 0, moved: false };
 
     el.addEventListener('pointerenter', () => { item.paused = true; });
-    el.addEventListener('pointerleave', () => { item.paused = false; item.dragging = false; });
+    el.addEventListener('pointerleave', () => { item.pos = el.scrollLeft; item.paused = false; item.dragging = false; });
     el.addEventListener('focusin', () => { item.paused = true; });
-    el.addEventListener('focusout', () => { item.paused = false; });
+    el.addEventListener('focusout', () => { item.pos = el.scrollLeft; item.paused = false; });
 
     el.addEventListener('pointerdown', (e) => {
       item.dragging = true;
@@ -162,11 +163,16 @@ function startInteractiveMarquee(host) {
       const dx = e.clientX - item.startX;
       if (Math.abs(dx) > 5) item.moved = true;
       el.scrollLeft = item.startScroll - dx;
+      item.pos = el.scrollLeft;
     });
     el.addEventListener('pointerup', () => {
       item.dragging = false;
-      setTimeout(() => { item.paused = false; }, 1200);
+      item.pos = el.scrollLeft;
+      setTimeout(() => { item.pos = el.scrollLeft; item.paused = false; }, 1200);
     });
+    el.addEventListener('scroll', () => {
+      if (item.paused || item.dragging) item.pos = el.scrollLeft;
+    }, { passive: true });
     el.addEventListener('click', (e) => {
       if (item.moved) {
         e.stopPropagation();
@@ -183,12 +189,13 @@ function startInteractiveMarquee(host) {
       if (s.paused || s.dragging) return;
       const half = s.el.scrollWidth / 2;
       if (half <= 0) return;
-      s.el.scrollLeft += s.dir * 0.9;
-      if (s.dir > 0 && s.el.scrollLeft >= half) {
-        s.el.scrollLeft -= half;
-      } else if (s.dir < 0 && s.el.scrollLeft <= 0) {
-        s.el.scrollLeft += half;
+      s.pos += s.dir * 0.9;
+      if (s.dir > 0 && s.pos >= half) {
+        s.pos -= half;
+      } else if (s.dir < 0 && s.pos <= 0) {
+        s.pos += half;
       }
+      s.el.scrollLeft = s.pos;
     });
     marqueeRaf = requestAnimationFrame(step);
   }
