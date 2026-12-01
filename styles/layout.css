@@ -660,6 +660,7 @@ html:not(.gl) .flyt {
 .ch {
   padding-block: 74px 66px;
   position: relative;
+  scroll-margin-top: 52px;
   clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
   margin-top: -28px;
 }
@@ -780,7 +781,7 @@ html:not(.gl) .flyt {
 .end {
   background: var(--black);
   color: var(--offwhite);
-  padding-block: 96px 84px;
+  padding-block: 96px 116px;
   text-align: center;
   border-top: 4px solid var(--lime);
 }

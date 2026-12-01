@@ -126,8 +126,8 @@
 }
 
 .geo-float.g2 {
-  bottom: 42px;
-  inset-inline-start: 14px;
+  bottom: -12px;
+  inset-inline-start: -12px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -135,12 +135,12 @@
   border: 2.5px solid #fff;
 }
 
-/* Four Oversized Scroll-Animated Keywords: PLAN — LEAD — EXECUTE — OPTIMIZE */
+/* Five Oversized Scroll-Animated Keywords: THINK — CREATE — SHOOT — EDIT — GROW */
 .kinetic-rack {
   margin-top: 34px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
   perspective: 1000px;
 }
 
@@ -984,10 +984,10 @@
 }
 
 .contact-grid {
-  margin-top: 26px;
+  margin-top: 28px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .contact-card {
@@ -2045,3 +2045,36 @@
 }
 .kpi-filter:hover { transform: translateY(-2px); }
 .kpi-filter.active { background: var(--lime); color: var(--black); box-shadow: 4px 4px 0 var(--purple); }
+
+/* Unified Comic Filter Pills across EP02, EP03, EP04, EP05, EP06 */
+.sys-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.sys-cat {
+  background: var(--paper);
+  color: var(--black);
+  border: 3px solid var(--black);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--black);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.sys-cat:hover { transform: translateY(-2px); }
+.sys-cat.active { background: var(--lime); color: var(--black); box-shadow: 4px 4px 0 var(--purple); }
+
+/* AI Playground Contrast & Campaign Cover Alignment Polish */
+.ai-stage-readout {
+  background: linear-gradient(180deg, rgba(9, 11, 16, 0.18), rgba(9, 11, 16, 0.88) 40%);
+  border-radius: 10px;
+  padding: 12px 14px;
+  width: 100%;
+}
+.ai-prompt-box .sys-open-btn {
+  background: var(--lime);
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-weight: 900;
+}
+.campaign-cover { overflow: hidden; }
